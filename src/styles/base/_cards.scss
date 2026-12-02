@@ -33,9 +33,35 @@
   z-index: 2;
 }
 
+// La portada se acerca dentro del recorte. Las etiquetas de esa tarjeta pasan al índigo.
+.card-media {
+  overflow: hidden;
+}
+
+.chip {
+  background-color: rgb(var(--color-text) / 8%);
+}
+
+.card-media img,
+.chip {
+  transition-duration: var(--duration-lift);
+  transition-property: transform, background-color;
+  transition-timing-function: ease-out;
+}
+
+.card-lift:hover .chip,
+button.chip:hover,
+button.chip:focus-visible {
+  background-color: rgb(var(--color-primary) / 16%);
+}
+
 @media (prefers-reduced-motion: no-preference) {
   .card-lift:hover {
     box-shadow: var(--shadow-lift);
     transform: translateY(var(--card-lift));
+  }
+
+  .card-lift:hover .card-media img {
+    transform: scale(1.04);
   }
 }

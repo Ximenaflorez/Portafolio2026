@@ -11,8 +11,8 @@ $border-width: 1px;
 $photo-border-width: map.get(spacing.$spaces, "0-5");
 $photo-radius: map.get(spacing.$spaces, "2");
 
-// Chips (etiquetas de solo lectura, p. ej. herramientas): esquinas de 16px (el espacio 2).
-$chip-radius: map.get(spacing.$spaces, "2");
+// Chips (etiquetas de solo lectura): píldora, el mismo radio que los botones.
+$chip-radius: 9999px;
 
 // Botones: píldora (aprobado el 2026-10-09). Cualquier valor mayor que la mitad de la altura
 // da la píldora completa.
@@ -33,6 +33,10 @@ $image-radius: 12px;
 
 // Captura de un teléfono: no se estira al ancho de la página.
 $phone-frame: 320px;
+
+// Botón de progreso de lectura: 48px, por encima del objetivo mínimo de 44px. El anillo mide 3px.
+$scroll-progress-size: 48px;
+$scroll-progress-stroke: 3px;
 
 // Encabezado fijo con cristal (aprobado el 2026-10-09): el fondo es el color de la página al 90 %
 // y desenfoca lo que pasa por detrás. Más transparente que esto no cumple 4.5:1 en el peor caso.

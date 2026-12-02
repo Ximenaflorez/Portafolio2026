@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import type { CasePair } from "~/lib/i18n";
 import { useUi } from "~/lib/use-ui";
-import { BackToTop } from "../atoms/BackToTop";
+import { ScrollProgressButton } from "../atoms/ScrollProgressButton";
 import { SkipLink } from "../atoms/SkipLink";
 import { SiteFooter } from "../organisms/SiteFooter";
 import { SiteHeader } from "../organisms/SiteHeader";
@@ -30,7 +30,7 @@ export function SiteTemplate({
         {children}
       </main>
       <SiteFooter profile={profile} metaCaseHref={metaCaseHref} year={year} />
-      <BackToTop label={t("controls.backToTop")} />
+      <ScrollProgressButton ariaLabel={t("controls.backToTop")} />
     </div>
   );
 }

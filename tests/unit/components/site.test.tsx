@@ -289,7 +289,7 @@ describe("SiteTemplate (FR-017)", () => {
     expect(await axe(container)).toHaveNoViolations();
   });
 
-  it("en teléfono, tras bajar una pantalla, ofrece volver arriba y queda después del pie", () => {
+  it("tras bajar el umbral, el anillo de lectura vuelve arriba y queda después del pie", () => {
     Object.defineProperty(window, "innerHeight", { value: 800, configurable: true });
     Object.defineProperty(window, "scrollY", { value: 0, configurable: true });
     enRuta(
@@ -300,14 +300,14 @@ describe("SiteTemplate (FR-017)", () => {
 
     expect(screen.queryByRole("button", { name: "Volver arriba" })).not.toBeInTheDocument();
 
-    Object.defineProperty(window, "scrollY", { value: 801, configurable: true });
+    Object.defineProperty(window, "scrollY", { value: 120, configurable: true });
     act(() => {
       window.dispatchEvent(new Event("scroll"));
     });
 
     const boton = screen.getByRole("button", { name: "Volver arriba" });
-    expect(boton.className).toContain("sm:hidden");
-    expect(boton.className).toContain("fixed");
+    expect(boton.className).toContain("is-visible");
+    expect(boton.className).toContain("scroll-progress");
     expect(
       screen.getByRole("contentinfo").compareDocumentPosition(boton) &
         Node.DOCUMENT_POSITION_FOLLOWING,
@@ -315,7 +315,7 @@ describe("SiteTemplate (FR-017)", () => {
 
     const scrollTo = vi.spyOn(window, "scrollTo").mockImplementation(() => {});
     boton.click();
-    expect(scrollTo).toHaveBeenCalledWith({ top: 0 });
+    expect(scrollTo).toHaveBeenCalledWith({ top: 0, behavior: "smooth" });
   });
 });
 
@@ -328,7 +328,7 @@ describe("Encabezado con selector de idioma y botón de tema (FR-017, FR-043)", 
     enRuta(<SiteHeader name={perfil.name} />);
 
     const nav = screen.getByRole("navigation", { name: "Principal" });
-    const controles = screen.getByRole("link", { name: "EN English" }).parentElement!;
+    const controles = screen.getByRole("link", { name: "EN English" }).parentElement!.parentElement!;
     const nombre = screen.getByRole("link", { name: perfil.name }).parentElement!;
 
     expect(controles.contains(screen.getByRole("button", { name: "Tema oscuro" }))).toBe(true);
@@ -342,7 +342,7 @@ describe("Encabezado con selector de idioma y botón de tema (FR-017, FR-043)", 
 
     const nombre = screen.getByRole("link", { name: perfil.name }).parentElement!;
     const nav = screen.getByRole("navigation", { name: "Principal" });
-    const controles = screen.getByRole("link", { name: "EN English" }).parentElement!;
+    const controles = screen.getByRole("link", { name: "EN English" }).parentElement!.parentElement!;
 
     expect(nombre.className).toContain("sm:order-1");
     expect(controles.className).toContain("ml-auto");
@@ -356,7 +356,7 @@ describe("Encabezado con selector de idioma y botón de tema (FR-017, FR-043)", 
 
     const nombre = screen.getByRole("link", { name: perfil.name }).parentElement!;
     const nav = screen.getByRole("navigation", { name: "Principal" });
-    const controles = screen.getByRole("link", { name: "EN English" }).parentElement!;
+    const controles = screen.getByRole("link", { name: "EN English" }).parentElement!.parentElement!;
 
     expect(nombre.parentElement!.className).toContain("sm:flex-nowrap");
     expect(controles.className).toContain("sm:order-3");

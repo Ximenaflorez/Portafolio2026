@@ -1,6 +1,37 @@
 // Encabezado fijo con cristal (FR-028): el fondo es el color de la página con la opacidad del
 // token y desenfoca lo que pasa por detrás. Con cualquiera de las condiciones de abajo vuelve a
 // un fondo sólido, porque el contraste ya no depende de lo que haya detrás (FR-037).
+.lang-toggle,
+.theme-toggle {
+  box-sizing: border-box;
+  height: var(--target-min);
+  border: var(--border-width) solid rgb(var(--color-border));
+  border-radius: var(--button-radius);
+  background-color: rgb(var(--color-text) / 8%);
+}
+
+.lang-toggle > a,
+.lang-toggle > span {
+  height: 100%;
+  min-height: 0;
+}
+
+.theme-toggle {
+  transition-duration: var(--duration-state);
+  transition-property: background-color, color;
+  transition-timing-function: ease-out;
+}
+
+.theme-toggle:hover,
+.theme-toggle:focus-visible {
+  background-color: rgb(var(--color-primary) / 16%);
+  color: rgb(var(--color-primary));
+}
+
+.theme-toggle:active {
+  color: rgb(var(--color-primary-active));
+}
+
 .header-glass {
   background-color: rgb(var(--color-background) / var(--header-alpha));
   backdrop-filter: blur(var(--header-blur)) saturate(var(--header-saturate));

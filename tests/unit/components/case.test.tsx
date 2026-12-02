@@ -266,7 +266,7 @@ describe("CaseCard (FR-019)", () => {
 
     expect(chip.textContent).toBe("Rubro: Fintech");
     expect(chip.querySelector(".sr-only")?.textContent).toBe("Rubro: ");
-    for (const esperada of ["rounded-chip", "border", "border-border", "text-sm", "self-start"]) {
+    for (const esperada of ["chip", "rounded-chip", "text-sm", "self-start"]) {
       expect(chip.className.split(/\s+/)).toContain(esperada);
     }
     expect(chip.closest("a, button")).toBeNull();
@@ -283,7 +283,7 @@ describe("CaseCard (FR-019)", () => {
 
     expect(extra.textContent).toBe("Investigación");
     expect(extra.closest("a, button")).toBeNull();
-    for (const esperada of ["rounded-chip", "border", "border-border", "text-sm"]) {
+    for (const esperada of ["chip", "rounded-chip", "text-sm"]) {
       expect(extra.className.split(/\s+/)).toContain(esperada);
     }
     const texto = container.querySelector("li")!.textContent!;

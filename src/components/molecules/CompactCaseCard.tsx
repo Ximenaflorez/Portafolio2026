@@ -7,7 +7,7 @@ type Props = {
   tags: string[];
 };
 
-const chip = "self-start rounded-chip border border-border bg-surface px-1 py-0.5 text-sm";
+const chip = "chip inline-flex items-center self-start rounded-chip px-1 py-0.5 text-sm";
 
 // Grilla de Trabajos: sin foto ni resultado extendido. El enlace abre el caso.
 export function CompactCaseCard({ to, title, description, tags }: Props) {

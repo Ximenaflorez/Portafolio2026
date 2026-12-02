@@ -25,7 +25,7 @@ export function ThemeToggle({ label }: { label: string }) {
       aria-label={label}
       aria-pressed={dark}
       onClick={toggleTheme}
-      className={`${box} text-text transition-colors duration-state hover:text-primary-hover active:text-primary-active`}
+      className={`${box} theme-toggle text-text`}
     >
       {dark ? (
         <Moon data-icon="moon" aria-hidden focusable="false" className="ui-icon" />

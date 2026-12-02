@@ -71,7 +71,7 @@ function Summary({ text }: { text: string }) {
   );
 }
 
-const chip = "rounded-chip border border-border bg-surface px-1 py-0.5 text-sm";
+const chip = "chip inline-flex items-center rounded-chip px-1 py-0.5 text-sm";
 const visibleSkills = 5;
 
 function Skills({

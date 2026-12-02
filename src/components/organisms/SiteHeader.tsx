@@ -74,7 +74,7 @@ export function SiteHeader({
             {name}
           </TextLink>
         </div>
-        <div className="ml-auto flex items-center py-1 sm:order-3 sm:ml-0">
+        <div className="ml-auto flex items-center gap-1 py-1 sm:order-3 sm:ml-0">
           <LanguageSwitch
             to={languageHref}
             code={t("controls.languageCode")}

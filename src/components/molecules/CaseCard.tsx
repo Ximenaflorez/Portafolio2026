@@ -24,7 +24,7 @@ type Props = {
 
 const genericImage = { src: "/casos/generica.svg", alt: "" };
 
-const chip = "self-start rounded-chip border border-border bg-surface px-1 py-0.5 text-sm";
+const chip = "chip inline-flex items-center self-start rounded-chip px-1 py-0.5 text-sm";
 
 // Tarjeta de caso destacado: superficie plana, imagen a sangre. En teléfono la foto va abajo
 // del texto; desde `sm`, a la derecha. Ocupa el ancho de Trabajos: una sola columna de filas.

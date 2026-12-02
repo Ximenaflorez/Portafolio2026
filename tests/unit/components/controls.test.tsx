@@ -174,6 +174,15 @@ describe("LanguageSwitch (FR-040)", () => {
     expect(link).toHaveAttribute("lang", "en");
   });
 
+  it("muestra los dos idiomas y marca el actual, que no es un enlace", () => {
+    const { container } = enRuta(<LanguageSwitch {...props} />);
+
+    const actual = container.querySelector("[aria-current='true']");
+    expect(actual).toHaveTextContent("ES");
+    expect(actual?.closest("a")).toBeNull();
+    expect(screen.getByRole("link", { name: "EN English" })).toBeInTheDocument();
+  });
+
   it("muestra el código y su nombre accesible empieza por él (2.5.3)", () => {
     enRuta(<LanguageSwitch {...props} />);
 

@@ -156,8 +156,9 @@ describe("Career (FR-044)", () => {
         .map((li) => li.textContent),
     ).toEqual(["Figma", "Maze"]);
     for (const chip of within(herramientas).getAllByRole("listitem")) {
-      expect(chip.className).toContain("rounded-chip");
-      expect(chip.className).toContain("border");
+      expect(chip.className.split(/\s+/)).toEqual(
+        expect.arrayContaining(["chip", "rounded-chip"]),
+      );
       expect(chip).not.toHaveAttribute("tabindex");
       expect(within(chip).queryByRole("button")).not.toBeInTheDocument();
     }
