@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import type { CasePair } from "~/lib/i18n";
 import { useUi } from "~/lib/use-ui";
+import { PointerGlow } from "../atoms/PointerGlow";
 import { ScrollProgressButton } from "../atoms/ScrollProgressButton";
 import { SkipLink } from "../atoms/SkipLink";
 import { SiteFooter } from "../organisms/SiteFooter";
@@ -19,7 +20,8 @@ export function SiteTemplate({
   const { t } = useUi();
 
   return (
-    <div className="flex min-h-screen flex-col bg-background">
+    <div className="site-shell flex min-h-screen flex-col bg-background">
+      <PointerGlow />
       <SkipLink>{t("skip")}</SkipLink>
       <SiteHeader name={profile.name} casePairs={casePairs} />
       <main

@@ -11,7 +11,7 @@
   transition-timing-function: ease-out;
 }
 
-// El título es el enlace. Su pseudoelemento cubre la tarjeta; los enlaces extra quedan encima.
+// El título es el enlace. Su pseudoelemento cubre la tarjeta.
 .card-hit:focus-visible {
   outline: none;
 }
@@ -28,13 +28,9 @@
   outline-offset: var(--focus-ring-offset);
 }
 
-.card-actions {
-  position: relative;
-  z-index: 2;
-}
-
 // La portada se acerca dentro del recorte. Las etiquetas de esa tarjeta pasan al índigo.
 .card-media {
+  position: relative;
   overflow: hidden;
 }
 

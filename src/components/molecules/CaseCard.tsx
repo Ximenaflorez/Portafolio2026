@@ -1,6 +1,5 @@
 import { Link } from "react-router";
 import { publicUrl } from "~/lib/public-url";
-import { CaseLinks } from "./CaseLinks";
 
 type Props = {
   to: string;
@@ -14,10 +13,6 @@ type Props = {
   role?: string;
   /** Línea de resultado del caso, o su descripción en el caso meta. */
   description: string;
-  /** Pantalla publicada del caso, si existe. */
-  screen?: { href: string; label: string };
-  /** Markdown que fundaron el caso, si existen. */
-  spec?: { href: string; label: string };
   /** Imagen del caso; sin ella se usa una genérica y decorativa. */
   image?: { src: string; alt: string };
 };
@@ -36,8 +31,6 @@ export function CaseCard({
   tags = [],
   role,
   description,
-  screen,
-  spec,
   image = genericImage,
 }: Props) {
   return (
@@ -61,7 +54,6 @@ export function CaseCard({
         </h3>
         {role && <p className="mt-1 text-sm text-text-muted">{role}</p>}
         <p className="mt-4">{description}</p>
-        <CaseLinks screen={screen} spec={spec} className="card-actions mt-6 flex flex-col gap-2" />
       </div>
       <div className="card-media sm:w-1/2 sm:shrink-0">
         <img

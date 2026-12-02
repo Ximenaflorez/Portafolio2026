@@ -38,6 +38,9 @@ $phone-frame: 320px;
 $scroll-progress-size: 48px;
 $scroll-progress-stroke: 3px;
 
+// Halo del cursor: un círculo amplio y poco denso, para que se note sin tapar el texto.
+$pointer-glow: 600px;
+
 // Encabezado fijo con cristal (aprobado el 2026-10-09): el fondo es el color de la página al 90 %
 // y desenfoca lo que pasa por detrás. Más transparente que esto no cumple 4.5:1 en el peor caso.
 $header-alpha: 0.9;

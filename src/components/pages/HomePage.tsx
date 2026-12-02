@@ -42,12 +42,6 @@ function caseCard(item: CaseStudy, language: Language, t: Translate) {
     tags: item.summary.tags,
     role: item.summary.role,
     description: (!isMeta && item.summary.indexLine) || item.summary.keyResult,
-    screen: item.summary.screenUrl
-      ? { href: item.summary.screenUrl, label: t("work.screen") }
-      : undefined,
-    spec: item.summary.specUrl
-      ? { href: item.summary.specUrl, label: t("work.spec") }
-      : undefined,
     image: firstMarkdownImage(item.body),
   };
 }

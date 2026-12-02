@@ -19,7 +19,7 @@ type Props = {
 const photoClass =
   "aspect-square w-16 shrink-0 rounded-image border-photo border-primary object-cover";
 
-// Inicio: foto, nombre, rol, propuesta y acciones, en columna.
+// Inicio: en el celular la foto va arriba. Desde `sm`, a la derecha del título y del párrafo.
 export function ProfileIntro({
   title,
   valueProposition,
@@ -33,20 +33,22 @@ export function ProfileIntro({
   return (
     <div className="py-12">
       <div>
-        <img
-          src={publicUrl(photo.src)}
-          alt={photo.alt}
-          width={128}
-          height={128}
-          className={photoClass}
-        />
-        <div className="hero mt-4">
+        <div className="sm:flex sm:items-center sm:gap-6">
+          <img
+            src={publicUrl(photo.src)}
+            alt={photo.alt}
+            width={128}
+            height={128}
+            className={`${photoClass} sm:order-2`}
+          />
+          <div className="hero mt-4 sm:order-1 sm:mt-0 sm:min-w-0 sm:flex-1">
           <h1 id={headingId} className="hero-title" aria-label={title.join(" ")}>
             <span>{title[0]}</span>
             <span className="line-2-accent">{title[1]}</span>
             <span>{title[2]}</span>
           </h1>
           <p className="hero-subtext">{valueProposition}</p>
+          </div>
         </div>
         <div className="mt-6 flex flex-col gap-2 sm:flex-row">
           <Button variant="primary" to={workHref}>

@@ -1,0 +1,30 @@
+// Luz suave que sigue al cursor, detrás del contenido. No sustituye al puntero.
+.site-shell {
+  isolation: isolate;
+}
+
+.pointer-glow {
+  position: fixed;
+  z-index: -1;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(
+    var(--pointer-glow) circle at var(--pointer-x, 50%) var(--pointer-y, 50%),
+    rgb(var(--color-primary) / 4%),
+    rgb(var(--color-primary) / 0%) 40%
+  );
+  transition-duration: var(--duration-lift);
+  transition-property: opacity;
+  transition-timing-function: ease-out;
+}
+
+.has-pointer .pointer-glow {
+  opacity: 1;
+}
+
+@media (pointer: coarse), (prefers-reduced-motion: reduce) {
+  .pointer-glow {
+    display: none;
+  }
+}

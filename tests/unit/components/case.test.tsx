@@ -290,25 +290,15 @@ describe("CaseCard (FR-019)", () => {
     expect(texto.indexOf("Investigación")).toBeLessThan(texto.indexOf(props.title));
   });
 
-  it("ofrece la pantalla y el fundamento cuando el caso tiene esas direcciones", () => {
+  it("la tarjeta destacada no muestra la pantalla ni el fundamento", () => {
     enRuta(
       <ul>
-        <CaseCard
-          {...props}
-          screen={{ href: "https://example.com/pantalla", label: "Ver la pantalla" }}
-          spec={{ href: "https://example.com/spec", label: "Ver el fundamento" }}
-        />
+        <CaseCard {...props} />
       </ul>,
     );
 
-    expect(screen.getByRole("link", { name: "Ver la pantalla" })).toHaveAttribute(
-      "href",
-      "https://example.com/pantalla",
-    );
-    expect(screen.getByRole("link", { name: "Ver el fundamento" })).toHaveAttribute(
-      "href",
-      "https://example.com/spec",
-    );
+    expect(screen.queryByRole("link", { name: "Ver la pantalla" })).not.toBeInTheDocument();
+    expect(screen.queryByRole("link", { name: "Ver el fundamento" })).not.toBeInTheDocument();
   });
 
   it("el rubro va antes del título", () => {
