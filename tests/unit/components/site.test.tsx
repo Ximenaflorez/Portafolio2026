@@ -85,7 +85,9 @@ describe("SiteHeader (FR-028, FR-031)", () => {
       .getAllByRole("link")
       .map((a) => a.getAttribute("href"));
     expect(hrefs).toEqual(["/#inicio", "/#trabajos", "/#sobre-mi", "/#contacto"]);
-    expect(screen.getByRole("link", { name: perfil.name })).toHaveAttribute("href", "/#inicio");
+    const marca = screen.getByRole("link", { name: perfil.name });
+    expect(marca).toHaveAttribute("href", "/#inicio");
+    expect(marca.className.split(/\s+/)).toContain("brand-logo");
   });
 
   it("es fijo: una sola fila, de cristal, en todos los anchos", () => {

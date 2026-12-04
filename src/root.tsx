@@ -3,6 +3,7 @@ import "@fontsource/plus-jakarta-sans/latin-600.css";
 import "@fontsource/manrope/latin-600.css";
 import "@fontsource/manrope/latin-700.css";
 import "@fontsource/manrope/latin-800.css";
+import "@fontsource/bricolage-grotesque/latin-800.css";
 import "./styles/main.scss";
 
 import jakartaRegular from "@fontsource/plus-jakarta-sans/files/plus-jakarta-sans-latin-400-normal.woff2?url";

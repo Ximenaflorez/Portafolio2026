@@ -33,6 +33,9 @@
     --leading-#{$name}: #{$leading};
   }
 
+  --brand-size: #{$brand-size};
+  --brand-tracking: #{$brand-tracking};
+  --brand-leading: #{$brand-leading};
   --hero-weight: #{$hero-weight};
   --hero-title-size: #{$hero-title-size};
   --hero-title-leading: #{$hero-title-leading};
@@ -104,6 +107,7 @@
 @media (min-width: #{$screen-sm}) {
   :root {
     --hero-title-size: #{$hero-title-size-desktop};
+    --brand-size: #{$brand-size-desktop};
   }
 }
 

@@ -9,6 +9,11 @@ $font-families: (
     system-ui,
     sans-serif,
   ),
+  "brand": (
+    "Bricolage Grotesque",
+    system-ui,
+    sans-serif,
+  ),
 );
 
 // Escala modular de ratio 1.25 sobre 16px.
@@ -40,6 +45,10 @@ $hero-title-size: 36px;
 $hero-title-size-desktop: 40px;
 $screen-sm: 640px;
 $hero-title-leading: 1.1;
+$brand-size: 1.25rem;
+$brand-size-desktop: 1.35rem;
+$brand-tracking: -0.03em;
+$brand-leading: 1;
 $hero-subtext-size: 1.125rem;
 $hero-subtext-leading: 1.6;
 $hero-subtext-max: 540px;

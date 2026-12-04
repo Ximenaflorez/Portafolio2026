@@ -32,6 +32,25 @@
   color: rgb(var(--color-primary-active));
 }
 
+// El nombre de la barra es la marca: otra letra, el índigo del sitio, sin punto ni isotipo.
+a.brand-logo {
+  font-family: var(--font-brand);
+  font-weight: var(--hero-weight);
+  font-size: var(--brand-size);
+  line-height: var(--brand-leading);
+  letter-spacing: var(--brand-tracking);
+  color: rgb(var(--color-primary));
+  white-space: nowrap;
+}
+
+a.brand-logo:hover {
+  color: rgb(var(--color-primary-hover));
+}
+
+a.brand-logo:active {
+  color: rgb(var(--color-primary-active));
+}
+
 .header-glass {
   background-color: rgb(var(--color-background) / var(--header-alpha));
   backdrop-filter: blur(var(--header-blur)) saturate(var(--header-saturate));

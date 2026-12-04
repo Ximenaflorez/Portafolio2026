@@ -69,7 +69,7 @@ export function SiteHeader({
           <TextLink
             to={sectionPath(language, "inicio")}
             variant="standalone"
-            className="font-heading text-lg font-bold"
+            className="brand-logo"
           >
             {name}
           </TextLink>
