@@ -44,6 +44,9 @@ $hero-weight: 800;
 $hero-title-size: 36px;
 $hero-title-size-desktop: 40px;
 $screen-sm: 640px;
+
+// Por debajo de esto el nombre y los controles del encabezado no caben en una fila.
+$screen-header-tight: 356px;
 $hero-title-leading: 1.1;
 $brand-size: 1.25rem;
 $brand-size-desktop: 1.35rem;

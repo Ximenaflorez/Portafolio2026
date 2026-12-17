@@ -64,33 +64,35 @@ export function SiteHeader({
 
   return (
     <header ref={headerRef} className="sticky top-0 z-10 header-glass border-b border-border">
-      <div className="mx-auto flex max-w-content flex-wrap items-center px-3 sm:flex-nowrap sm:gap-x-3 md:px-4">
-        <div className="py-1 sm:order-1">
-          <TextLink
-            to={sectionPath(language, "inicio")}
-            variant="standalone"
-            className="brand-logo"
-          >
-            {name}
-          </TextLink>
-        </div>
-        <div className="ml-auto flex items-center gap-1 py-1 sm:order-3 sm:ml-0">
-          <LanguageSwitch
-            to={languageHref}
-            code={t("controls.languageCode")}
-            name={t("controls.languageName")}
-            language={target}
-          />
-          <ThemeToggle label={t("controls.theme")} />
-          {hydrated ? (
-            <MenuToggle
-              open={open}
-              openLabel={t("nav.open")}
-              closeLabel={t("nav.close")}
-              controls={menuId}
-              onClick={() => setOpen((value) => !value)}
+      <div className="mx-auto flex max-w-content flex-wrap items-center px-1 sm:flex-nowrap sm:gap-x-3 sm:px-3 md:px-4">
+        <div className="flex w-full min-w-0 flex-nowrap items-center sm:contents">
+          <div className="min-w-0 py-1 sm:order-1">
+            <TextLink
+              to={sectionPath(language, "inicio")}
+              variant="standalone"
+              className="brand-logo"
+            >
+              {name}
+            </TextLink>
+          </div>
+          <div className="ml-auto flex shrink-0 items-center gap-1 py-1 sm:order-3 sm:ml-0">
+            <LanguageSwitch
+              to={languageHref}
+              code={t("controls.languageCode")}
+              name={t("controls.languageName")}
+              language={target}
             />
-          ) : null}
+            <ThemeToggle label={t("controls.theme")} />
+            {hydrated ? (
+              <MenuToggle
+                open={open}
+                openLabel={t("nav.open")}
+                closeLabel={t("nav.close")}
+                controls={menuId}
+                onClick={() => setOpen((value) => !value)}
+              />
+            ) : null}
+          </div>
         </div>
         <SiteNav
           id={menuId}

@@ -1,3 +1,5 @@
+@use "../tokens/typography" as *;
+
 // Encabezado fijo con cristal (FR-028): el fondo es el color de la página con la opacidad del
 // token y desenfoca lo que pasa por detrás. Con cualquiera de las condiciones de abajo vuelve a
 // un fondo sólido, porque el contraste ya no depende de lo que haya detrás (FR-037).
@@ -51,6 +53,25 @@ a.brand-logo:hover {
 
 a.brand-logo:active {
   color: rgb(var(--color-primary-active));
+}
+
+// En el teléfono el aire del nombre lo pone la barra. Así cabe junto al idioma, el tema
+// y la hamburguesa en una sola fila, también en un Redmi Note 11.
+@media (max-width: $screen-sm) {
+  a.brand-logo {
+    padding-inline: 0;
+  }
+}
+
+@media (max-width: $screen-header-tight) {
+  a.brand-logo {
+    font-size: var(--text-step-0);
+  }
+
+  .lang-toggle > a,
+  .lang-toggle > span {
+    min-width: 0;
+  }
 }
 
 .header-glass {
