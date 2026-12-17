@@ -16,6 +16,13 @@ import {
 import { BeforeAfter } from "../atoms/BeforeAfter";
 import { Figure } from "../atoms/Figure";
 import { Heading } from "../atoms/Heading";
+import type { Language } from "~/lib/i18n";
+import {
+  DesignSystemButtonDemo,
+  DesignSystemPair,
+  DesignSystemPhases,
+  DesignSystemSwitchDemo,
+} from "~/exhibits/design-system-case";
 import { Text } from "../atoms/Text";
 import { TextLink } from "../atoms/TextLink";
 
@@ -142,7 +149,7 @@ function MarkdownEmphasis({ children }: { children?: ReactNode }) {
   return <em className="text-text-muted">{children}</em>;
 }
 
-function buildComponents(): Components {
+function buildComponents(language: Language): Components {
   return {
     // El h1 de la página es el título del caso: ningún encabezado del cuerpo puede serlo (FR-014).
     h1: ({ children }) => <Heading level={2}>{children}</Heading>,
@@ -168,6 +175,12 @@ function buildComponents(): Components {
       </Heading>
     ),
     p: ({ children }) => {
+      const marker = textOf(children).trim();
+      if (marker === "::par") return <DesignSystemPair language={language} />;
+      if (marker === "::fases") return <DesignSystemPhases language={language} />;
+      if (marker === "::boton") return <DesignSystemButtonDemo language={language} />;
+      if (marker === "::interruptor") return <DesignSystemSwitchDemo language={language} />;
+
       const [first, ...rest] = Children.toArray(children);
       const shots = Children.toArray(children).filter(isMarkdownImage);
 
@@ -325,12 +338,14 @@ function FieldGrid({ items, components }: { items: Field[]; components: Componen
 export function CaseBody({
   markdown,
   afterIntro,
+  language = "es",
 }: {
   markdown: string;
   /** Enlaces que van bajo la primera imagen del caso, antes de las secciones. */
   afterIntro?: ReactNode;
+  language?: Language;
 }) {
-  const components = buildComponents();
+  const components = buildComponents(language);
   const numbers = new Map(extractSections(markdown).map((section) => [section.id, section.number]));
   const { intro, sections } = splitBySection(markdown);
 

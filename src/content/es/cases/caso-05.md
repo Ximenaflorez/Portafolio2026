@@ -2,7 +2,7 @@
 slug: caso-05-orquestador-reglas
 type: product
 status: published
-order: 1
+order: 2
 featured: true
 title: "Orquestador de métricas y feedback cualitativo con IA"
 seo:

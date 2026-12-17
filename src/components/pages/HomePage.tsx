@@ -2,16 +2,13 @@ import type { CaseStudy, Profile } from "~/content/schema";
 import { splitAbout } from "~/lib/about";
 import { firstMarkdownImage } from "~/lib/case-sections";
 import { casePath, metaCasePath, sectionPath, type Language } from "~/lib/i18n";
-import type { Translate } from "~/lib/ui";
 import { useUi } from "~/lib/use-ui";
 import { Text } from "../atoms/Text";
-import { Heading } from "../atoms/Heading";
-import { CompactCaseCard } from "../molecules/CompactCaseCard";
-import { CaseCard } from "../molecules/CaseCard";
 import { ContactList } from "../molecules/ContactList";
 import { AboutSplit } from "../organisms/AboutSplit";
 import { Career } from "../organisms/Career";
 import { ProfileIntro } from "../organisms/ProfileIntro";
+import { WorkSlider, type WorkSlide } from "../organisms/WorkSlider";
 import { ContentTemplate } from "../templates/ContentTemplate";
 import { SiteTemplate } from "../templates/SiteTemplate";
 
@@ -32,31 +29,24 @@ type Props = Pick<SiteProps, "metaCaseHref" | "year" | "casePairs"> & {
 
 const photoSrc = "/perfil.jpg";
 
-function caseCard(item: CaseStudy, language: Language, t: Translate) {
+function workSlide(item: CaseStudy, language: Language): WorkSlide {
   const isMeta = item.type === "meta";
+  const featured = !isMeta && Boolean(item.featured);
+  const tags = (
+    featured
+      ? [item.summary.sector, ...(item.summary.tags ?? [])]
+      : (!isMeta && item.summary.cardTags) || [item.summary.sector, ...(item.summary.tags ?? [])]
+  ).filter((tag): tag is string => Boolean(tag));
   return {
     to: isMeta ? metaCasePath(language) : casePath(language, item.slug),
-    title: item.title,
-    sector: item.summary.sector ?? "",
-    sectorLabel: t("work.sector"),
-    tags: item.summary.tags,
-    role: item.summary.role,
-    description: (!isMeta && item.summary.indexLine) || item.summary.keyResult,
-    image: firstMarkdownImage(item.body),
-  };
-}
-
-function compactCard(item: CaseStudy, language: Language, t: Translate) {
-  const isMeta = item.type === "meta";
-  const tags =
-    (!isMeta && item.summary.cardTags) ||
-    [item.summary.sector, ...(item.summary.tags ?? [])].filter((tag): tag is string => Boolean(tag));
-  return {
-    to: isMeta ? metaCasePath(language) : casePath(language, item.slug),
-    title: (!isMeta && item.summary.cardTitle) || item.title,
-    description:
-      (!isMeta && item.summary.cardLine) || (!isMeta && item.summary.indexLine) || item.summary.keyResult,
+    title: featured ? item.title : (!isMeta && item.summary.cardTitle) || item.title,
+    description: featured
+      ? item.summary.indexLine || item.summary.keyResult
+      : (!isMeta && item.summary.cardLine) ||
+        (!isMeta && item.summary.indexLine) ||
+        item.summary.keyResult,
     tags,
+    image: firstMarkdownImage(item.body),
   };
 }
 
@@ -73,13 +63,7 @@ export function HomePage({
   contactCall,
 }: Props) {
   const { language, t } = useUi();
-  const published = [...cases, ...(meta ? [meta] : [])];
-  const featured = published
-    .filter((item) => item.type === "product" && item.featured)
-    .map((item) => caseCard(item, language, t));
-  const compact = published
-    .filter((item) => !(item.type === "product" && item.featured))
-    .map((item) => compactCard(item, language, t));
+  const slides = [...cases, ...(meta ? [meta] : [])].map((item) => workSlide(item, language));
   const aboutParts = splitAbout(about);
 
   return (
@@ -107,37 +91,21 @@ export function HomePage({
             title: t("home.trabajos.heading"),
             eyebrow: t("home.trabajos.index"),
             titleSize: "3xl",
-            children: (
-              <>
-                {featured.length === 0 && compact.length === 0 ? (
-                  <p className="mt-6 max-w-prose">{t("work.empty")}</p>
-                ) : null}
-                {featured.length > 0 ? (
-                  <div className="mt-6">
-                    <Heading level={3} size="xl">
-                      {t("home.trabajos.featured")}
-                    </Heading>
-                    <ul className="mt-4 flex flex-col gap-4">
-                      {featured.map((item) => (
-                        <CaseCard key={item.to} {...item} />
-                      ))}
-                    </ul>
-                  </div>
-                ) : null}
-                {compact.length > 0 ? (
-                  <div className="mt-8">
-                    <Heading level={3} size="lg">
-                      {t("home.trabajos.more")}
-                    </Heading>
-                    <ul className="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-                      {compact.map((item) => (
-                        <CompactCaseCard key={item.to} {...item} />
-                      ))}
-                    </ul>
-                  </div>
-                ) : null}
-              </>
-            ),
+            children:
+              slides.length === 0 ? (
+                <p className="mt-6 max-w-prose">{t("work.empty")}</p>
+              ) : (
+                <WorkSlider
+                  items={slides}
+                  labels={{
+                    prev: t("home.trabajos.prev"),
+                    next: t("home.trabajos.next"),
+                    view: t("home.trabajos.view"),
+                    carousel: t("home.trabajos.carousel"),
+                    list: t("home.trabajos"),
+                  }}
+                />
+              ),
           },
           {
             id: "sobre-mi",

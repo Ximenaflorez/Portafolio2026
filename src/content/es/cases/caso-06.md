@@ -2,7 +2,7 @@
 slug: caso-06-ui-kit-marca-colombia
 type: product
 status: draft
-order: 6
+order: 7
 title: "Un UI kit para que Marca Colombia se vea igual"
 seo:
   title: "UI kit de Marca Colombia | Caso de estudio"

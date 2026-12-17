@@ -1,5 +1,4 @@
-import { Plus, X } from "lucide-react";
-import { useRef, useState } from "react";
+import { useState } from "react";
 import type { CareerCertificate, CareerEducation, CareerExperience } from "~/content/schema";
 import type { Language } from "~/lib/i18n";
 import { useUi } from "~/lib/use-ui";
@@ -31,8 +30,6 @@ type Props = {
   skillsLabel: string;
   skillsMoreLabel: (count: number) => string;
   credentialLabel: string;
-  /** Solo experiencia: el primer puesto arranca abierto. */
-  defaultOpen?: boolean;
 };
 
 function Dates({
@@ -63,7 +60,7 @@ function Summary({ text }: { text: string }) {
     .map((line) => line.trim())
     .filter(Boolean);
   return (
-    <div className="space-y-2">
+    <div className="mt-2 space-y-2">
       {lines.map((line) => (
         <p key={line}>{line}</p>
       ))}
@@ -123,15 +120,6 @@ function Tools({ tools, label }: { tools: string[]; label: string }) {
   );
 }
 
-function ToggleIcon() {
-  return (
-    <span className="inline-flex min-h-target min-w-target shrink-0 items-center justify-center text-text">
-      <Plus aria-hidden focusable="false" className="ui-icon group-open:hidden" />
-      <X aria-hidden focusable="false" className="ui-icon hidden group-open:block" />
-    </span>
-  );
-}
-
 export function CareerEntry({
   entry,
   kind,
@@ -141,10 +129,8 @@ export function CareerEntry({
   skillsLabel,
   skillsMoreLabel,
   credentialLabel,
-  defaultOpen = false,
 }: Props) {
   const { language } = useUi();
-  const opened = useRef(false);
   const to = "to" in entry ? entry.to : undefined;
   const tools = "tools" in entry ? entry.tools : undefined;
   const skills = "skills" in entry ? entry.skills : undefined;
@@ -154,68 +140,61 @@ export function CareerEntry({
 
   if (kind !== "experience") {
     return (
-      <li className="card-flat flex flex-col rounded-card bg-surface p-6">
-        <div className="flex flex-col gap-1 sm:flex-row sm:items-start sm:justify-between sm:gap-2">
-          <div>
-            <p className="font-semibold">{entry.title}</p>
-            <p className="text-text-muted">{entry.organization}</p>
-          </div>
-          <p className="text-sm text-text-muted sm:text-right">
+      <li className="border-t border-border py-3 first:border-t-0 first:pt-0">
+        <div className="flex items-baseline justify-between gap-2">
+          <p className="min-w-0 flex-1 text-sm">
+            <span className="font-semibold text-base">{entry.title}</span>
+            <span className="text-text-muted" aria-hidden="true">
+              {" · "}
+            </span>
+            <span className="text-text-muted">{entry.organization}</span>
+            {credentialUrl ? (
+              <>
+                <span className="text-text-muted" aria-hidden="true">
+                  {" · "}
+                </span>
+                <TextLink variant="inline" href={credentialUrl} aria-label={credentialLabel}>
+                  {credentialLabel.replace(/:[\s\S]*$/, "")}
+                </TextLink>
+              </>
+            ) : null}
+          </p>
+          <p className="w-16 shrink-0 text-right text-sm text-text-muted">
             <time dateTime={String(entry.from)}>{formatDate(entry.from, language)}</time>
           </p>
         </div>
-        {credentialUrl && (
-          <div className="mt-2">
-            <TextLink variant="standalone" href={credentialUrl}>
-              {credentialLabel}
-            </TextLink>
-          </div>
-        )}
       </li>
     );
   }
 
   return (
-    <li>
-      <details
-        className="group"
-        ref={(el) => {
-          if (el && defaultOpen && !opened.current) {
-            el.open = true;
-            opened.current = true;
-          }
-        }}
-      >
-        <summary className="flex cursor-pointer list-none flex-wrap items-center gap-x-2 gap-y-1 py-6 [&::-webkit-details-marker]:hidden">
-          <div className="flex min-w-0 flex-wrap items-baseline gap-x-2">
-            <p className="font-semibold">{entry.title}</p>
-            <p className="text-text-muted">
-              {entry.organization}
-              {current ? (
-                <span className="ml-2 inline-flex items-center gap-1 text-sm">
-                  <span className="size-1 rounded-full bg-success" aria-hidden="true" />
-                  {currentLabel}
-                </span>
-              ) : null}
-            </p>
-          </div>
-          <Dates
-            from={entry.from}
-            to={to}
-            presentLabel={presentLabel}
-            language={language}
-            className="ml-auto text-sm text-text-muted"
-          />
-          <ToggleIcon />
-        </summary>
-        <div className="pb-4">
-          {summary ? <Summary text={summary} /> : null}
-          {skills && skills.length > 0 ? (
-            <Skills skills={skills} label={skillsLabel} moreLabel={skillsMoreLabel} />
-          ) : null}
-          {tools && tools.length > 0 ? <Tools tools={tools} label={toolsLabel} /> : null}
+    <li className="border-t border-border py-6 first:border-t-0 first:pt-0">
+      <div className="flex flex-wrap items-baseline gap-x-2 gap-y-1">
+        <div className="flex min-w-0 flex-wrap items-baseline gap-x-2">
+          <p className="font-semibold">{entry.title}</p>
+          <p className="text-text-muted">
+            {entry.organization}
+            {current ? (
+              <span className="ml-2 inline-flex items-center gap-1 text-sm">
+                <span className="size-1 rounded-full bg-success" aria-hidden="true" />
+                {currentLabel}
+              </span>
+            ) : null}
+          </p>
         </div>
-      </details>
+        <Dates
+          from={entry.from}
+          to={to}
+          presentLabel={presentLabel}
+          language={language}
+          className="ml-auto text-sm text-text-muted"
+        />
+      </div>
+      {summary ? <Summary text={summary} /> : null}
+      {skills && skills.length > 0 ? (
+        <Skills skills={skills} label={skillsLabel} moreLabel={skillsMoreLabel} />
+      ) : null}
+      {tools && tools.length > 0 ? <Tools tools={tools} label={toolsLabel} /> : null}
     </li>
   );
 }

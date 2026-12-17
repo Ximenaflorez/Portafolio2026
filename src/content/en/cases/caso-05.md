@@ -2,7 +2,7 @@
 slug: case-05-rules-orchestrator
 type: product
 status: published
-order: 1
+order: 2
 featured: true
 title: "Orchestrator of metrics and qualitative feedback with AI"
 seo:

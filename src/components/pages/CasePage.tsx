@@ -60,6 +60,7 @@ export function CasePage({
         summary={<CaseSummary summary={summary} labels={text.summary} image={lead.image} />}
       >
         <CaseBody
+          language={language}
           markdown={lead.markdown}
           afterIntro={
             <CaseLinks

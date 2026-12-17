@@ -34,6 +34,9 @@ $image-radius: 12px;
 // Captura de un teléfono: no se estira al ancho de la página.
 $phone-frame: 320px;
 
+// Tarjeta del carrusel de Trabajos: más angosta que la sección para que los casos vecinos se asomen.
+$work-card: 28rem;
+
 // Botón de progreso de lectura: 48px, por encima del objetivo mínimo de 44px. El anillo mide 3px.
 $scroll-progress-size: 48px;
 $scroll-progress-stroke: 3px;

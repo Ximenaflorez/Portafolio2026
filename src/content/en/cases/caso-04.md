@@ -2,7 +2,7 @@
 slug: case-04-vacancy-pipeline
 type: product
 status: published
-order: 2
+order: 4
 title: "The vacancy pipeline stalls in the first stages"
 seo:
   title: "Vacancy pipeline | Case study"

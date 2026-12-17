@@ -80,7 +80,7 @@ describe("Career (FR-044)", () => {
     expect(actual.querySelector("time")).toHaveAttribute("datetime", "2025-09");
     expect(actual).toHaveTextContent("sep 2025 – Actualidad");
     expect(actual).toHaveTextContent("Actual");
-    expect(actual.querySelector("details")).toHaveAttribute("open");
+    expect(actual.querySelector("details")).toBeNull();
     expect(actual.className).not.toContain("rounded-card");
     expect(actual.className).not.toContain("bg-surface-tonal");
 
@@ -108,20 +108,30 @@ describe("Career (FR-044)", () => {
     expect(within(actual).getByText("Segunda línea.")).toBeInTheDocument();
   });
 
-  it("la experiencia es un acordeón: el actual abre y el resto espera el clic", async () => {
+  it("Experiencia abre el bloque y muestra todos los puestos sin acordeón por fila", () => {
     enRuta();
+
+    const bloque = screen.getByRole("heading", { name: "Experiencia" }).closest("details");
+    expect(bloque).toHaveAttribute("open");
 
     const lista = screen.getByRole("list", { name: "Experiencia" });
     const [actual, anterior] = Array.from(lista.children) as HTMLElement[];
-
     expect(within(actual).getByText("Definí la estrategia de UX B2B.")).toBeVisible();
-    expect(anterior.querySelector("details")).not.toHaveAttribute("open");
-
-    await userEvent.click(within(anterior).getByText("Diseñadora UX"));
-    expect(anterior.querySelector("details")).toHaveAttribute("open");
     expect(
       within(anterior).getByRole("list", { name: "Herramientas: Diseñadora UX" }),
     ).toBeVisible();
+    expect(lista.querySelector("details")).toBeNull();
+  });
+
+  it("Educación y Certificados se abren al clic del bloque", async () => {
+    enRuta();
+
+    const educacion = screen.getByRole("heading", { name: "Educación" }).closest("details");
+    expect(educacion).not.toHaveAttribute("open");
+
+    await userEvent.click(screen.getByRole("heading", { name: "Educación" }));
+    expect(educacion).toHaveAttribute("open");
+    expect(screen.getByRole("list", { name: "Educación" })).toBeVisible();
   });
 
   it("muestra cinco habilidades y resume el resto en un +", async () => {
@@ -177,10 +187,11 @@ describe("Career (FR-044)", () => {
     enRuta();
 
     const enlaces = screen.getAllByRole("link", { name: /Ver credencial/ });
-    expect(enlaces.map((a) => a.textContent)).toEqual([
+    expect(enlaces.map((a) => a.getAttribute("aria-label"))).toEqual([
       "Ver credencial: Google Analytics",
       "Ver credencial: Google Ads",
     ]);
+    expect(enlaces.map((a) => a.textContent)).toEqual(["Ver credencial", "Ver credencial"]);
     expect(enlaces[0]).toHaveAttribute("href", "https://skillshop.example.com/a");
   });
 

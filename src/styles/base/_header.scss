@@ -34,6 +34,8 @@
 
 // El nombre de la barra es la marca: otra letra, el índigo del sitio, sin punto ni isotipo.
 a.brand-logo {
+  padding-block: var(--space-0-5);
+  padding-inline: var(--space-1);
   font-family: var(--font-brand);
   font-weight: var(--hero-weight);
   font-size: var(--brand-size);

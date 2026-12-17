@@ -2,7 +2,7 @@
 slug: caso-04-embudo-vacantes
 type: product
 status: published
-order: 2
+order: 4
 title: "El embudo de vacantes se traba en las primeras etapas"
 seo:
   title: "Embudo de vacantes | Caso de estudio"

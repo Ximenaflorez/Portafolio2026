@@ -1,0 +1,91 @@
+@use "../tokens/typography" as *;
+
+// En el celular los casos bajan en lista. Desde `sm` se apilan en la misma celda
+// y el de al lado se asoma: el recorte lateral en una pantalla estrecha deja el título ilegible.
+.work-slider {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.work-slide {
+  width: 100%;
+}
+
+.work-controls {
+  display: none;
+}
+
+.work-count {
+  display: none;
+}
+
+@media (min-width: $screen-sm) {
+  .work-slider {
+    display: grid;
+    gap: 0;
+    overflow: hidden;
+  }
+
+  .work-slide {
+    grid-area: 1 / 1;
+    justify-self: center;
+    width: min(100%, var(--work-card));
+    opacity: 1;
+    transform: translateX(calc(var(--side, 0) * 78%));
+    transition-duration: var(--duration-lift);
+    transition-property: transform, opacity;
+    transition-timing-function: ease-out;
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  .work-slide[data-active="true"] {
+    z-index: 2;
+    pointer-events: auto;
+  }
+
+  .work-slide[data-away="near"] {
+    opacity: 0.5;
+    transform: translateX(calc(var(--side, 0) * 78%)) scale(0.88);
+  }
+
+  .work-slide[data-away="far"] {
+    opacity: 0;
+    transform: translateX(calc(var(--side, 0) * 78%)) scale(0.88);
+  }
+
+  .work-controls {
+    display: flex;
+    justify-content: center;
+    gap: var(--space-2);
+    margin-top: var(--space-3);
+  }
+
+  .work-count {
+    display: block;
+  }
+}
+
+.work-nav {
+  box-sizing: border-box;
+  width: var(--target-min);
+  height: var(--target-min);
+  border: var(--border-width) solid rgb(var(--color-border));
+  border-radius: var(--button-radius);
+  background-color: rgb(var(--color-text) / 8%);
+  color: rgb(var(--color-text));
+  cursor: pointer;
+}
+
+.work-nav:hover,
+.work-nav:focus-visible {
+  background-color: rgb(var(--color-primary) / 16%);
+  color: rgb(var(--color-primary));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .work-slide {
+    transition: none;
+  }
+}

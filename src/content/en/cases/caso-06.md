@@ -2,7 +2,7 @@
 slug: case-06-brand-colombia-ui-kit
 type: product
 status: draft
-order: 6
+order: 7
 title: "A UI kit so Brand Colombia looks the same"
 seo:
   title: "Brand Colombia UI kit | Case study"

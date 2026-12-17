@@ -2,7 +2,7 @@
 slug: caso-02-informes-financieros-aliados
 type: product
 status: published
-order: 4
+order: 5
 title: "Informes financieros claros para aliados de una fintech"
 seo:
   title: "Informes financieros de aliados | Caso de estudio"

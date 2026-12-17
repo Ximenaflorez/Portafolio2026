@@ -304,16 +304,16 @@ describe("HomePage (FR-018, FR-019, FR-025, FR-034)", () => {
     });
     expect(titulo).toHaveAttribute("id", "titulo-trabajos");
     expect(titulo.className).toContain("text-3xl");
-    const tarjetas = within(trabajos).getAllByRole("listitem");
+    const tarjetas = within(trabajos).getAllByRole("listitem", { hidden: true });
     expect(tarjetas).toHaveLength(4);
-    expect(tarjetas.map((t) => within(t).getByRole("heading", { level: 3 }).textContent)).toEqual([
+    expect(tarjetas.map((t) => within(t).getByRole("heading", { level: 3, hidden: true }).textContent)).toEqual([
       "Caso pagos",
       "Caso seleccion",
       "Caso estudio",
       "Cómo construí este portafolio",
     ]);
     expect(within(tarjetas[0]).getByRole("link")).toHaveAttribute("href", "/trabajos/pagos/");
-    expect(within(tarjetas[3]).getByRole("link")).toHaveAttribute(
+    expect(within(tarjetas[3]).getByRole("link", { hidden: true })).toHaveAttribute(
       "href",
       "/trabajos/este-portafolio/",
     );
@@ -349,7 +349,7 @@ describe("HomePage (FR-018, FR-019, FR-025, FR-034)", () => {
 
   it("sin caso meta publicado muestra solo los tres de producto", () => {
     pagina("/", false);
-    expect(within(document.getElementById("trabajos")!).getAllByRole("listitem")).toHaveLength(3);
+    expect(within(document.getElementById("trabajos")!).getAllByRole("listitem", { hidden: true })).toHaveLength(3);
   });
 
   it("Sobre mí pone las prácticas como tarjetas bajo el texto, sin Trayectoria si no hay entradas", () => {
@@ -478,9 +478,11 @@ describe("HomePage (FR-018, FR-019, FR-025, FR-034)", () => {
     expect(screen.getByText("years designing product")).toBeInTheDocument();
     expect(screen.getByText("published product cases")).toBeInTheDocument();
     expect(screen.getByText("clicks to search for talent")).toBeInTheDocument();
-    const tarjetas = within(document.getElementById("trabajos")!).getAllByRole("listitem");
+    const tarjetas = within(document.getElementById("trabajos")!).getAllByRole("listitem", {
+      hidden: true,
+    });
     expect(within(tarjetas[0]).getByRole("link")).toHaveAttribute("href", "/en/work/pagos/");
-    expect(within(tarjetas[3]).getByRole("link")).toHaveAttribute(
+    expect(within(tarjetas[3]).getByRole("link", { hidden: true })).toHaveAttribute(
       "href",
       "/en/work/this-portfolio/",
     );
