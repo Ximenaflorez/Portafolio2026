@@ -14,9 +14,11 @@ summary:
   team: "Liderazgo UX e ingeniería (simulada)"
   duration: "Cuarto trimestre de 2026"
   keyResult: "El cierre pasó de hacerse a mano a un ciclo de menos de 3 minutos, con un tope de 3 USD y ningún ticket creado sin una persona."
-  indexLine: "De un cierre a mano a un ciclo de menos de 3 minutos y 3 USD."
+  indexLine: "Prototipo personal del cierre mensual de un ATS."
   productType: "B2B / ATS"
-  sector: "Spec-Driven Development"
+  sector: "ATS"
+  tags:
+    - Proyecto personal
   kind: "Diseño con spec y decisión humana"
   screenUrl: "https://ximenaflorez.github.io/orquestador/"
   specUrl: "https://github.com/Ximenaflorez/orquestador"
@@ -77,7 +79,7 @@ _Decisión: ¿qué elegiste y qué descartaste?_
 
 _Impacto y reflexión_
 
-**Resultados:** En los meses de prueba el ciclo cabe en menos de 3 minutos y en 3 USD. Al menos el 85 % de los comentarios queda con etiqueta y módulo correctos, sin que yo los corrija. `listo_para_comite` pide además que la tasa de finalización sea de al menos 85 %. Cerrar la cola a mano no enciende esa bandera. Los hallazgos que llegan al comité traen el comentario anonimizado y el motivo. Ninguna corrida crea tickets por su cuenta. _Por completar · la cifra del Excel real, que no entra al repositorio._
+**Resultados:** En los meses de prueba el ciclo cabe en menos de 3 minutos y en 3 USD. Al menos el 85 % de los comentarios queda con etiqueta y módulo correctos, sin que yo los corrija. `listo_para_comite` pide además que la tasa de finalización sea de al menos 85 %. Cerrar la cola a mano no enciende esa bandera. Los hallazgos que llegan al comité traen el comentario anonimizado y el motivo. Ninguna corrida crea tickets por su cuenta.
 
 **Lo que no funcionó:** La pantalla estuvo a punto de pedirle al modelo una lectura nueva cada vez que alguien quería ver el comentario. El gasto se habría ido a la consulta, no al cierre.
 

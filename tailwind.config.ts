@@ -74,6 +74,8 @@ export default {
       minWidth: { target: "var(--target-min)" },
       minHeight: { target: "var(--target-min)" },
       maxWidth: { content: "var(--content-max)", prose: "var(--prose-max)" },
+      width: { photo: "var(--photo-size)" },
+      height: { photo: "var(--photo-size)" },
       borderWidth: {
         DEFAULT: "var(--border-width)",
         indicator: "var(--indicator-width)",

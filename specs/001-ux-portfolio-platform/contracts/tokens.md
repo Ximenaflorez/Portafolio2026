@@ -185,6 +185,7 @@ semibold y transición `--duration-state`.
 | Grosor de borde | `--border-width` | `1px` |
 | Borde de la foto de perfil (cuadrada, color Primary) | `--photo-border-width` | `4px` = espacio 0.5 (aprobado 2026-10-08) |
 | Esquinas de la foto de perfil | `--photo-radius` | `16px` = espacio 2 (aprobado 2026-10-08) |
+| Lado de la foto de perfil | `--photo-size` | `192px` (aprobado 2026-12-18) |
 | Esquinas de los chips de solo lectura (herramientas) | `--chip-radius` | `16px` = espacio 2 (aprobado 2026-10-09). Chip: fondo `surface-tonal`, borde `border` de 1px, texto `text` |
 | Esquinas de las tarjetas (tonales, con borde de 1px) | `--card-radius` | `16px` = espacio 2 (aprobado 2026-10-09) |
 | Opacidad del fondo del encabezado de cristal | `--header-alpha` | `0.9`; 80 % ya no cumple 4.5:1 en el peor caso del tema claro y 70 % no cumple en ninguno (aprobado 2026-10-09) |

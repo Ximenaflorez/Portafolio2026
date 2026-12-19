@@ -11,15 +11,12 @@ summary:
   product: "An accessible reading of collections, credit, and the accounting close, so a partner understands the money without being an analyst."
   role: "Product Designer"
   team: "Four people in product design"
-  duration: "To complete"
   keyResult: "83.3% used the company's own reports, but 33.3% had no financial knowledge."
   indexLine: "Redesigning reports so a partner can read the close and sell the credit."
   cardTitle: "Clear financial reports for partners"
   cardLine: "Redesign of reconciliation dashboards for B2B partners. Clearer accounting UX writing."
   cardTags:
-    - Figma
     - Fintech
-    - UX Writing
   productType: "B2B / Fintech"
   sector: "Fintech"
   kind: "Research and interface design"
@@ -75,8 +72,6 @@ _Decision: what did you choose and what did you drop?_
 **Key decisions:** The MVP was the dashboard and the glossary. A guided tour for new and existing people mattered a lot, but it was less feasible right away, so it stayed out of this release.
 
 **System and components:** The "My reports" tab opens a dashboard, credit, collections, and statistical and commercial reports. The dashboard compares collections, credit, and cancellations with the previous period. The close separates what is in the partner's favor from the next payment, with weekly sales bars and a breakdown of credit issued, portfolio balance, and collections. The UI kit brings together color, typography, chips, bar charts, and number cards. References included accounting software, another fintech's payment reports, and clear financial glossaries.
-
-**Collaboration with engineering:** _To complete · handoff and changes to the current reporting system._
 
 **Validation:** Tests with people. Everyone found the information from the side menu. The accounting-close summary was understandable, and green for money in and red for money out sped up reading the dashboard.
 

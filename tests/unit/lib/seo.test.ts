@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { canonicalUrl, pageMeta } from "~/lib/seo";
+import { canonicalUrl, pageMeta, shareImageUrl } from "~/lib/seo";
 
 describe("URL canónica por idioma (FR-041)", () => {
   it("el español no lleva prefijo y el inglés vive bajo /en/", () => {
@@ -18,10 +18,21 @@ describe("metadatos de una página (FR-014, FR-041)", () => {
     expect(meta).toContainEqual({ title: "Título" });
     expect(meta).toContainEqual({ name: "description", content: "Descripción de la página." });
     expect(meta).toContainEqual({
+      property: "og:description",
+      content: "Descripción de la página.",
+    });
+    expect(meta).toContainEqual({
       tagName: "link",
       rel: "canonical",
       href: canonicalUrl("/en/"),
     });
+    expect(meta).toContainEqual({ property: "og:url", content: canonicalUrl("/en/") });
+    expect(meta).toContainEqual({ property: "og:image", content: shareImageUrl() });
+    expect(meta).toContainEqual({ property: "og:image:width", content: "1200" });
+    expect(meta).toContainEqual({ property: "og:image:height", content: "630" });
+    expect(meta).toContainEqual({ name: "twitter:card", content: "summary_large_image" });
+    expect(meta).toContainEqual({ name: "twitter:image", content: shareImageUrl() });
+    expect(shareImageUrl()).toMatch(/\/og\.png$/);
   });
 
   it("declara las alternativas hreflang con URL absoluta", () => {

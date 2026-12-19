@@ -1,7 +1,7 @@
 ---
 seo:
   title: "Ximena Alvarez | Product designer"
-  description: "[COMPLETAR: entre 50 y 160 caracteres]"
+  description: "Sobre Ximena Alvarez: investigación, sistemas de diseño y decisiones de producto en entornos B2B SaaS."
 ---
 
 ## Forma de trabajar

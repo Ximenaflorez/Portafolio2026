@@ -47,10 +47,10 @@ function Paragraphs({ text }: { text: string }) {
 export function AboutSplit({ headingId, index, heading, intro, practices }: Props) {
   return (
     <div>
-      <Text tone="muted" size="sm">
+      <Text tone="muted" size="lg">
         {index}
       </Text>
-      <Heading level={2} size="3xl" id={headingId} className="mt-2 whitespace-pre-line">
+      <Heading level={2} size="4xl" id={headingId} className="mt-2 whitespace-pre-line">
         {heading}
       </Heading>
       <Paragraphs text={intro} />

@@ -51,6 +51,14 @@ describe("propagación de tokens (SC-006)", () => {
     expect(css).toMatch(/\.border-photo\s*{[^}]*border-width:\s*var\(--photo-border-width\)/);
   });
 
+  it("el lado de la foto de perfil es un token de 192px y Tailwind lo lee", async () => {
+    const tokens = readCssVariables(compileTokens());
+    const css = await compileUtilities(["w-photo"]);
+
+    expect(tokens.get("--photo-size")).toBe("192px");
+    expect(css).toMatch(/\.w-photo\s*{[^}]*width:\s*var\(--photo-size\)/);
+  });
+
   it("la esquina redondeada de la foto es un token de 16px (el espacio 2) y Tailwind lo lee", async () => {
     const tokens = readCssVariables(compileTokens());
     const css = await compileUtilities(["rounded-photo"]);

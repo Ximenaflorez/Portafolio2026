@@ -108,6 +108,50 @@ describe("Career (FR-044)", () => {
     expect(within(actual).getByText("Segunda línea.")).toBeInTheDocument();
   });
 
+  it("la línea de logros se lee en negrita", () => {
+    enRuta({
+      ...career,
+      experience: [
+        {
+          ...career.experience![0],
+          summary: "Definí la estrategia de UX B2B.\nLogros: Rediseñé la búsqueda.",
+        },
+      ],
+    });
+
+    const lista = screen.getByRole("list", { name: "Experiencia" });
+    const actual = lista.children[0] as HTMLElement;
+    expect(within(actual).getByText("Definí la estrategia de UX B2B.").className).not.toContain(
+      "font-bold",
+    );
+    const logros = within(actual).getByText("Logros: Rediseñé la búsqueda.");
+    expect(logros.className).toContain("font-bold");
+    expect(logros.parentElement?.className).toContain("bg-surface-tonal");
+  });
+
+  it("los logros en viñetas se leen como lista en negrita", () => {
+    enRuta({
+      ...career,
+      experience: [
+        {
+          ...career.experience![0],
+          summary: "Logros:\n- Rediseñé la búsqueda.\n- Publiqué el sistema.\nDefiní la estrategia de UX B2B.",
+        },
+      ],
+    });
+
+    const lista = screen.getByRole("list", { name: "Experiencia" });
+    const actual = lista.children[0] as HTMLElement;
+    const bloques = actual.querySelector(".space-y-2");
+    expect(bloques?.firstElementChild?.className).toContain("bg-surface-tonal");
+    expect(bloques?.firstElementChild).toHaveTextContent("Logros:");
+    expect(within(actual).getByText("Logros:").className).toContain("font-bold");
+    const logros = within(actual).getByText("Rediseñé la búsqueda.").closest("ul");
+    expect(logros?.className).toContain("font-bold");
+    expect(within(logros!).getByText("Publiqué el sistema.")).toBeInTheDocument();
+    expect(bloques?.lastElementChild).toHaveTextContent("Definí la estrategia de UX B2B.");
+  });
+
   it("Experiencia abre el bloque y muestra todos los puestos sin acordeón por fila", () => {
     enRuta();
 

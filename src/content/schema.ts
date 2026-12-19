@@ -16,7 +16,7 @@ const productSummary = z.object({
   product: text,
   role: text,
   team: text,
-  duration: text,
+  duration: text.optional(),
   keyResult: text,
   indexLine: text.max(120),
   productType: text,
@@ -190,7 +190,7 @@ export type CaseSummary = {
   product: string;
   role: string;
   team?: string;
-  duration: string;
+  duration?: string;
   keyResult: string;
   indexLine?: string;
   productType?: string;

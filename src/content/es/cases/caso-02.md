@@ -11,15 +11,12 @@ summary:
   product: "Una lectura accesible de recaudos, créditos y cierre contable, para que el aliado entienda el dinero sin ser analista."
   role: "Product Designer"
   team: "Cuatro personas en diseño de producto"
-  duration: "Por completar"
   keyResult: "El 83,3 % usaba los informes propios, pero el 33,3 % no tenía conocimientos financieros."
   indexLine: "Rediseño de informes para que el aliado entienda el cierre y pueda vender el crédito."
   cardTitle: "Informes financieros claros para aliados"
   cardLine: "Rediseño de tableros de conciliación para aliados B2B. Clarificación de UX Writing contable."
   cardTags:
-    - Figma
     - Fintech
-    - UX Writing
   productType: "B2B / Fintech"
   sector: "Fintech"
   kind: "Investigación y diseño de interfaz"
@@ -75,8 +72,6 @@ _Decisión: ¿qué elegiste y qué descartaste?_
 **Decisiones clave:** El MVP fue el dashboard y el glosario. Un recorrido guiado para personas nuevas y antiguas importaba mucho, pero era menos factible de inmediato, así que quedó por fuera de esta entrega.
 
 **Sistema y componentes:** La pestaña «Mis informes» abre un dashboard, créditos, recaudos e informes estadísticos y comerciales. El dashboard compara recaudos, créditos y anulaciones con el periodo anterior. El cierre separa lo que está a favor de lo próximo a pagar, con barras de ventas por semana y un desglose de créditos generados, saldo de cartera y recaudos. El UI kit reúne color, tipografía, chips, gráficos de barras y tarjetas numéricas. Como referente se miraron un software contable, los reportes de pago de otra fintech y glosarios financieros claros.
-
-**Colaboración con ingeniería:** _Por completar · handoff y ajustes con el sistema de informes actual._
 
 **Validación:** Pruebas con personas. Todas encontraron la información desde el menú lateral. El resumen del cierre contable se entendió, y el verde para ingresos y el rojo para egresos aceleró la lectura del dashboard.
 

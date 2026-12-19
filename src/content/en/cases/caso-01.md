@@ -17,13 +17,9 @@ summary:
   cardTitle: "Microcredit in neighborhood stores"
   cardLine: "Qualitative field research to validate food credit in the traditional channel."
   cardTags:
-    - Field Research
-    - Interviews
     - Fintech
   productType: "B2B2C / Fintech"
   sector: "Fintech"
-  tags:
-    - "Research"
   kind: "Viability research"
 ---
 
@@ -78,7 +74,7 @@ summary:
 
 **System and components:** Reuse the existing lending system and add the new modes to the portfolio.
 
-**Validation:** Desirability (31.52% vs 47.30%), feasibility (reuse of the system), and viability (~4% extra cost). *To complete: tests with people.*
+**Validation:** Desirability (31.52% vs 47.30%), feasibility (reuse of the system), and viability (~4% extra cost).
 
 ## 4. Results and learnings
 

@@ -14,6 +14,11 @@ export function canonicalUrl(path: string): string {
   return `${siteUrl}${basePath}${normalized}`;
 }
 
+/** Imagen 1200×630 para la vista previa al compartir el sitio. */
+export function shareImageUrl(): string {
+  return `${siteUrl}${basePath}/og.png`;
+}
+
 export function pageMeta({
   title,
   description,
@@ -26,10 +31,24 @@ export function pageMeta({
   /** Versiones de la página en cada idioma, para `<link rel="alternate" hreflang>`. */
   alternates?: AlternateLink[];
 }): MetaDescriptor[] {
+  const url = canonicalUrl(path);
+  const image = shareImageUrl();
   return [
     { title },
     { name: "description", content: description },
-    { tagName: "link", rel: "canonical", href: canonicalUrl(path) },
+    { property: "og:title", content: title },
+    { property: "og:description", content: description },
+    { property: "og:url", content: url },
+    { property: "og:type", content: "website" },
+    { property: "og:image", content: image },
+    { property: "og:image:width", content: "1200" },
+    { property: "og:image:height", content: "630" },
+    { property: "og:image:alt", content: "Ximena Alvarez, Product designer" },
+    { name: "twitter:card", content: "summary_large_image" },
+    { name: "twitter:title", content: title },
+    { name: "twitter:description", content: description },
+    { name: "twitter:image", content: image },
+    { tagName: "link", rel: "canonical", href: url },
     ...alternates.map(({ hreflang, path: alternatePath }) => ({
       tagName: "link" as const,
       rel: "alternate",

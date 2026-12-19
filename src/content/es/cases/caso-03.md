@@ -82,7 +82,7 @@ _Decisión: ¿qué elegiste y qué descartaste?_
 
 _Impacto y reflexión_
 
-**Resultados:** En la prueba comparativa, la búsqueda bajó de 8 a 2 clics y las opciones frecuentes se usaron con más agilidad. _Por completar: efecto en el retiro de cuentas después del lanzamiento._
+**Resultados:** En la prueba comparativa, la búsqueda bajó de 8 a 2 clics y las opciones frecuentes se usaron con más agilidad. Se lanzó en el cuarto trimestre de 2026. El efecto en el retiro de cuentas se verá en el primer trimestre de 2027.
 
 **Lo que no funcionó:** El chat continuo, parecido a ir refinando el perfil en una conversación, no cerró. El costo de la API era prohibitivo y las empresas no iban a absorberlo.
 

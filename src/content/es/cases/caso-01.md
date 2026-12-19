@@ -17,13 +17,9 @@ summary:
   cardTitle: "Microcrédito en tiendas de barrio"
   cardLine: "Investigación cualitativa en campo para validar créditos de alimentación en el canal tradicional."
   cardTags:
-    - Field Research
-    - Entrevistas
     - Fintech
   productType: "B2B2C / Fintech"
   sector: "Fintech"
-  tags:
-    - "Investigación"
   kind: "Investigación de viabilidad"
 ---
 
@@ -78,7 +74,7 @@ summary:
 
 **Sistema y componentes:** Reusar el sistema de créditos existente e incorporar las nuevas modalidades al portafolio.
 
-**Validación:** Deseabilidad (31,52 % vs 47,30 %), factibilidad (reuso del sistema) y viabilidad (~4 % de sobrecosto). *Por completar: pruebas con personas.*
+**Validación:** Deseabilidad (31,52 % vs 47,30 %), factibilidad (reuso del sistema) y viabilidad (~4 % de sobrecosto).
 
 ## 4. Resultados y aprendizajes
 

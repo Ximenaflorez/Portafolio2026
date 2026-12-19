@@ -16,8 +16,6 @@ summary:
   indexLine: "Up to 10 days to gather candidates, and more than 50% dropped at the start."
   cardLine: "Redesign and edge-case mapping for a 20-stage ATS pipeline. The 50% went to automatic discards the analyst could not see."
   cardTags:
-    - UX Research
-    - Flow maps
     - ATS
   productType: "B2B / ATS"
   sector: "ATS"

@@ -24,7 +24,7 @@ career:
         - "Design system"
         - "Cursor AI"
         - "Claude Code"
-        - "Software-defined data center (SDDC)"
+        - "Spec-Driven Development"
         - "Requirements analysis"
         - "Data analysis"
     - title: "UX/UI Designer"
@@ -121,47 +121,12 @@ career:
     - title: "AI for Designers"
       organization: "IxDF - The Interaction Design Foundation"
       from: 2025-10
-    - title: "Service Design: How to Design Integrated Service Experiences"
-      organization: "IxDF - The Interaction Design Foundation"
-      from: 2025-08
-    - title: "Mobile UI Design"
-      organization: "IxDF - The Interaction Design Foundation"
-      from: 2025-06
-      credentialUrl: "https://interaction-design.org/members/ximena-alvarez-florez/certificate/course/d6d7d220-dab2-4254-affa-0cb2fc90cc31"
-    - title: "UI Design Patterns for Successful Software"
-      organization: "IxDF - The Interaction Design Foundation"
-      from: 2025-05
-      credentialUrl: "https://interaction-design.org/members/ximena-alvarez-florez/certificate/course/7e52ce1d-7929-4d36-9611-32eed23d4ac8"
     - title: "Data-Driven Design: Quantitative Research for UX"
       organization: "IxDF - The Interaction Design Foundation"
       from: 2025-04
       credentialUrl: "https://interaction-design.org/members/ximena-alvarez-florez/certificate/course/91749f30-b523-4e8f-893d-485a297069c0"
-    - title: "Google Ads"
-      organization: "Coderhouse"
-      from: 2025-02
-      credentialUrl: "https://pub.coderhouse.com/legacy-certificates/67c116f5899631261587f070"
-    - title: "Google Analytics"
-      organization: "Google Digital Academy (Skillshop)"
-      from: 2025-02
-      credentialUrl: "https://skillshop.credential.net/5c21fbaa-0967-4976-a14a-bdb7fe83fa69"
-    - title: "Mobile UX Design: The Beginner's Guide"
-      organization: "IxDF - The Interaction Design Foundation"
-      from: 2025-01
-      credentialUrl: "https://interaction-design.org/members/ximena-alvarez-florez/certificate/course/e96f8169-8f5c-4414-a5dd-bff37098de03"
-    - title: "Javascript"
-      organization: "Coderhouse"
-      from: 2024-03
-      credentialUrl: "https://pub.coderhouse.com/legacy-certificates/6616df78d362da3e4b693cdf?lang=es"
-    - title: "User Stories Foundations Certificate"
-      organization: "CertiProf"
-      from: 2023-07
-      credentialUrl: "https://credly.com/badges/e5cb2c5b-0b71-45c3-8ef8-e6216b448c58/linked_in_profile"
     - title: "Scrum Master Professional Certificate - SMPC®"
       organization: "CertiProf"
       from: 2023-05
       credentialUrl: "https://credly.com/badges/3ef0d87e-00db-49a3-9543-4100f155d018/linked_in_profile"
-    - title: "Web development"
-      organization: "Coderhouse"
-      from: 2022-11
-      credentialUrl: "https://pub.coderhouse.com/legacy-certificates/63965ec7aa1fbe000e2bf336"
 ---

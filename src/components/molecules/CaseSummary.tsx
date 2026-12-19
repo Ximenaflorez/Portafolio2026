@@ -8,7 +8,7 @@ export type CaseSummaryLabels = {
   product: string;
   role: string;
   team: string;
-  duration: string;
+  duration?: string;
   keyResult: string;
   kind: string;
 };
@@ -44,7 +44,7 @@ export function CaseSummary({
       <dl className="mt-6 grid grid-cols-2 gap-4 border-t border-border pt-4 lg:grid-cols-4">
         <Field label={labels.role}>{summary.role}</Field>
         {summary.team && <Field label={labels.team}>{summary.team}</Field>}
-        <Field label={labels.duration}>{summary.duration}</Field>
+        {summary.duration && <Field label={labels.duration}>{summary.duration}</Field>}
         {summary.kind && <Field label={labels.kind}>{summary.kind}</Field>}
       </dl>
       <div className="mt-6 rounded-card bg-primary p-4 text-on-primary sm:p-6">

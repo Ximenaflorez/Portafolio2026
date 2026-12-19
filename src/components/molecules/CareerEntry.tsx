@@ -59,13 +59,56 @@ function Summary({ text }: { text: string }) {
     .split(/\n+/)
     .map((line) => line.trim())
     .filter(Boolean);
-  return (
-    <div className="mt-2 space-y-2">
-      {lines.map((line) => (
-        <p key={line}>{line}</p>
-      ))}
-    </div>
-  );
+  const blocks = [];
+  for (let index = 0; index < lines.length; index++) {
+    const line = lines[index];
+    if (/^(Logros|Achievements):$/.test(line)) {
+      const items = [];
+      while (index + 1 < lines.length && lines[index + 1].startsWith("- ")) {
+        index++;
+        items.push(lines[index].slice(2));
+      }
+      blocks.push(
+        <div key={line} className="rounded-card bg-surface-tonal px-4 py-3">
+          <p className="font-bold">{line}</p>
+          {items.length > 0 ? (
+            <ul className="mt-1 list-disc space-y-1 pl-4 font-bold">
+              {items.map((item) => (
+                <li key={item}>{item}</li>
+              ))}
+            </ul>
+          ) : null}
+        </div>,
+      );
+      continue;
+    }
+    if (line.startsWith("- ")) {
+      const items = [];
+      while (index < lines.length && lines[index].startsWith("- ")) {
+        items.push(lines[index].slice(2));
+        index++;
+      }
+      index--;
+      blocks.push(
+        <ul key={items.join("\n")} className="list-disc space-y-1 pl-4 font-bold">
+          {items.map((item) => (
+            <li key={item}>{item}</li>
+          ))}
+        </ul>,
+      );
+      continue;
+    }
+    if (/^(Logros|Achievements):/.test(line)) {
+      blocks.push(
+        <div key={line} className="rounded-card bg-surface-tonal px-4 py-3">
+          <p className="font-bold">{line}</p>
+        </div>,
+      );
+      continue;
+    }
+    blocks.push(<p key={line}>{line}</p>);
+  }
+  return <div className="mt-2 space-y-2">{blocks}</div>;
 }
 
 const chip = "chip inline-flex items-center rounded-chip px-1 py-0.5 text-sm";

@@ -82,7 +82,7 @@ _Decision: what did you choose and what did you drop?_
 
 _Impact and reflection_
 
-**Results:** In the comparative test, search dropped from 8 clicks to 2, and frequent options were used more quickly. _To complete: effect on account churn after launch._
+**Results:** In the comparative test, search dropped from 8 clicks to 2, and frequent options were used more quickly. It launched in the fourth quarter of 2026. The effect on account churn will be seen in the first quarter of 2027.
 
 **What didn't work:** The continuous chat, like refining the profile in a conversation, did not hold. The API cost was prohibitive, and companies were not going to absorb it.
 

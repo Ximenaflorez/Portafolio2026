@@ -90,7 +90,7 @@ export function HomePage({
             id: "trabajos",
             title: t("home.trabajos.heading"),
             eyebrow: t("home.trabajos.index"),
-            titleSize: "3xl",
+            titleSize: "4xl",
             children:
               slides.length === 0 ? (
                 <p className="mt-6 max-w-prose">{t("work.empty")}</p>

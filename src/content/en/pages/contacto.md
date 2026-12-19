@@ -1,7 +1,7 @@
 ---
 seo:
   title: "Ximena Alvarez | Product designer"
-  description: "[COMPLETAR: between 50 and 160 characters]"
+  description: "Contact Ximena Alvarez for teams looking for research, systems, and technology in product work."
 ---
 
 [COMPLETAR: short invitation to get in touch]

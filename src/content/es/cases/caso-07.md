@@ -19,12 +19,8 @@ summary:
   cardLine: "Spec Kit, tokens en tres capas y 13 componentes en Storybook público."
   cardTags:
     - Design system
-    - Storybook
-    - Accesibilidad
   productType: "Design system"
   sector: "Design system"
-  tags:
-    - Spec-Driven Development
   kind: "Spec, componentes y documentación viva"
   screenUrl: "https://ximenaflorez.github.io/DesignSystem/"
   screenLabel: "Ver Storybook"

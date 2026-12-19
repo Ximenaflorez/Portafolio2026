@@ -183,7 +183,7 @@ describe("ProfileIntro (FR-018)", () => {
     enRuta(<ProfileIntro {...props} />);
 
     const clases = screen.getByRole("img").className;
-    for (const clase of ["aspect-square", "border-photo", "border-primary", "rounded-image"]) {
+    for (const clase of ["aspect-square", "w-photo", "border-photo", "border-primary", "rounded-image"]) {
       expect(clases).toContain(clase);
     }
   });
@@ -297,13 +297,13 @@ describe("HomePage (FR-018, FR-019, FR-025, FR-034)", () => {
     pagina();
 
     const trabajos = document.getElementById("trabajos")!;
-    expect(within(trabajos).getByText("01 / Trabajos")).toBeInTheDocument();
+    expect(within(trabajos).getByText("01 / Trabajos").className).toContain("text-lg");
     const titulo = within(trabajos).getByRole("heading", {
       level: 2,
       name: "Menos fricción. Más impacto.",
     });
     expect(titulo).toHaveAttribute("id", "titulo-trabajos");
-    expect(titulo.className).toContain("text-3xl");
+    expect(titulo.className).toContain("text-4xl");
     const tarjetas = within(trabajos).getAllByRole("listitem", { hidden: true });
     expect(tarjetas).toHaveLength(4);
     expect(tarjetas.map((t) => within(t).getByRole("heading", { level: 3, hidden: true }).textContent)).toEqual([
@@ -357,7 +357,7 @@ describe("HomePage (FR-018, FR-019, FR-025, FR-034)", () => {
 
     const sobreMiSeccion = document.getElementById("sobre-mi")!;
     expect(sobreMiSeccion).toHaveAttribute("aria-labelledby", "titulo-sobre-mi");
-    expect(within(sobreMiSeccion).getByText("02 / Sobre mí")).toBeInTheDocument();
+    expect(within(sobreMiSeccion).getByText("02 / Sobre mí").className).toContain("text-lg");
     expect(
       within(sobreMiSeccion).getByRole("heading", {
         level: 2,
@@ -427,7 +427,7 @@ describe("HomePage (FR-018, FR-019, FR-025, FR-034)", () => {
       `mailto:${perfil.email}`,
     );
     expect(within(lista).getByRole("link", { name: /CV/ })).toHaveAttribute("download");
-    expect(within(contacto).getByText("03 / Contacto")).toBeInTheDocument();
+    expect(within(contacto).getByText("03 / Contacto").className).toContain("text-lg");
     expect(
       within(contacto).getByRole("heading", { level: 2, name: "Hagamos un buen producto." }),
     ).toBeInTheDocument();

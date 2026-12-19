@@ -7,9 +7,10 @@ $prose-max: 65ch;
 $border-width: 1px;
 
 // Foto de perfil, cuadrada (aprobado el 2026-10-08): borde de 4px (el espacio 0.5)
-// y esquinas redondeadas de 16px (el espacio 2).
+// y esquinas redondeadas de 16px (el espacio 2). El lado de 192px se aprobó el 2026-12-18.
 $photo-border-width: map.get(spacing.$spaces, "0-5");
 $photo-radius: map.get(spacing.$spaces, "2");
+$photo-size: 192px;
 
 // Chips (etiquetas de solo lectura): píldora, el mismo radio que los botones.
 $chip-radius: 9999px;

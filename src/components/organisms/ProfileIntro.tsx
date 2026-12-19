@@ -17,7 +17,7 @@ type Props = {
 };
 
 const photoClass =
-  "aspect-square w-16 shrink-0 rounded-image border-photo border-primary object-cover";
+  "aspect-square w-photo shrink-0 rounded-image border-photo border-primary object-cover";
 
 // Inicio: en el celular la foto va arriba. Desde `sm`, a la derecha del título y del párrafo.
 export function ProfileIntro({
@@ -33,12 +33,12 @@ export function ProfileIntro({
   return (
     <div className="py-12">
       <div>
-        <div className="sm:flex sm:items-center sm:gap-6">
+        <div className="sm:flex sm:items-start sm:gap-6">
           <img
             src={publicUrl(photo.src)}
             alt={photo.alt}
-            width={128}
-            height={128}
+            width={192}
+            height={192}
             className={`${photoClass} sm:order-2`}
           />
           <div className="hero mt-4 sm:order-1 sm:mt-0 sm:min-w-0 sm:flex-1">

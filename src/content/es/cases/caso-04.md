@@ -16,8 +16,6 @@ summary:
   indexLine: "Hasta 10 días para reunir candidatos, y más del 50 % se descarta al inicio."
   cardLine: "Rediseño y mapeo de casos extremos para un pipeline ATS de 20 etapas. El 50 % se iba en descartes automáticos que el analista no veía."
   cardTags:
-    - UX Research
-    - Mapas de Flujo
     - ATS
   productType: "B2B / ATS"
   sector: "ATS"

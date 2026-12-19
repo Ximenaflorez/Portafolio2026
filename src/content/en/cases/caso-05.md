@@ -14,9 +14,11 @@ summary:
   team: "UX leadership and engineering (simulated)"
   duration: "Fourth quarter of 2026"
   keyResult: "The close went from a manual process to a cycle under 3 minutes, with a 3 USD cap and no ticket created without a person."
-  indexLine: "From a manual close to a cycle under 3 minutes and 3 USD."
+  indexLine: "Personal prototype of the monthly ATS close."
   productType: "B2B / ATS"
-  sector: "Spec-Driven Development"
+  sector: "ATS"
+  tags:
+    - Personal project
   kind: "Spec-led design with a human decision"
   screenUrl: "https://ximenaflorez.github.io/orquestador/"
   specUrl: "https://github.com/Ximenaflorez/orquestador"
@@ -77,7 +79,7 @@ _Decision: what did you choose, and what did you set aside?_
 
 _Impact and reflection_
 
-**Results:** On the test months the cycle fits in under 3 minutes and in 3 USD. At least 85% of comments keep the correct label and module, without me correcting them. `listo_para_comite` also requires a completion rate of at least 85%. Closing the queue by hand does not turn that flag on. Findings that reach the committee bring the anonymized comment and the reason. No run creates tickets on its own. _To complete · the figure from the real workbook, which does not enter the repository._
+**Results:** On the test months the cycle fits in under 3 minutes and in 3 USD. At least 85% of comments keep the correct label and module, without me correcting them. `listo_para_comite` also requires a completion rate of at least 85%. Closing the queue by hand does not turn that flag on. Findings that reach the committee bring the anonymized comment and the reason. No run creates tickets on its own.
 
 **What didn't work:** The screen nearly asked the model for a new reading every time someone wanted to see the comment. The spend would have moved to the consultation, not the close.
 

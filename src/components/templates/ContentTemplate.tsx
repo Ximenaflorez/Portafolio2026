@@ -31,7 +31,7 @@ export function ContentTemplate({ intro, sections }: { intro: ReactNode; section
           {section.hideTitle ? null : (
             <>
               {section.eyebrow ? (
-                <Text tone="muted" size="sm">
+                <Text tone="muted" size="lg">
                   {section.eyebrow}
                 </Text>
               ) : null}
